@@ -1,0 +1,11 @@
+Model Information:
+* title:	AR CONDICIONADO
+* source:	https://sketchfab.com/3d-models/ar-condicionado-dabb1f67c5334a4794147652843362e9
+* author:	Artboard Silvio Pinheiro (https://sketchfab.com/scrpinheiro)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "AR CONDICIONADO" (https://sketchfab.com/3d-models/ar-condicionado-dabb1f67c5334a4794147652843362e9) by Artboard Silvio Pinheiro (https://sketchfab.com/scrpinheiro) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

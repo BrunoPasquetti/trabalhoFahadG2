@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <title>Cena Three - Three.js + Rapier Physics</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+
+  <link rel="icon" href="https://discoverthreejs.com/favicon.ico" type="image/x-icon">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link href="./styles/main.css" rel="stylesheet" type="text/css">
+
+  <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+            "dat.gui": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/libs/dat.gui.module.js",
+            "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/rapier.es.js"
+        }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Canvas container -->
+  <div id="scene-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h2>Carregando a cena 3D...</h2>
+    <p>Inicializando motor físico Rapier e texturas PBR</p>
+  </div>
+
+  <!-- Premium HUD Control Panel -->
+  <div id="hud-panel" class="glass-panel">
+    <div class="hud-header">
+      <h1>Cena Three</h1>
+      <span class="hud-subtitle">Three.js + Rapier 3D Physics</span>
+    </div>
+
+    <!-- Scene Toggler -->
+    <div class="hud-section">
+      <label class="section-title">Selecionar Cena</label>
+      <div class="scene-buttons">
+        <button id="btn-scene-1" class="hud-btn active">Cena Obrigatória</button>
+        <button id="btn-scene-2" class="hud-btn">Opção 2: Lounge Quente</button>
+      </div>
+    </div>
+
+    <!-- Curtain Controls -->
+    <div class="hud-section" id="curtain-controls-section">
+      <label class="section-title">Animação da Cortina</label>
+      <div class="control-row">
+        <button id="btn-toggle-curtain" class="hud-btn hud-btn-action">Pausar Cortina</button>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Velocidade</span>
+          <span id="curtain-speed-val">1.0x</span>
+        </div>
+        <input type="range" id="slider-curtain-speed" min="0.1" max="3.0" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <!-- Custom Lamp Controls -->
+    <div class="hud-section">
+      <label class="section-title">Luz da Luminária</label>
+      <div class="control-row">
+        <button id="btn-toggle-lamp" class="hud-btn hud-btn-action active">Desligar</button>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Intensidade</span>
+          <span id="lamp-intensity-val">2.0</span>
+        </div>
+        <input type="range" id="slider-lamp-intensity" min="0.0" max="5.0" step="0.1" value="2.0">
+      </div>
+      <div class="color-picker-group">
+        <span class="slider-label">Cor da Luz</span>
+        <input type="color" id="picker-lamp-color" value="#ffe4b5">
+      </div>
+    </div>
+
+    <!-- Rapier Spawning Controls -->
+    <div class="hud-section">
+      <label class="section-title">Física Interactiva (Rapier)</label>
+      <div class="spawn-buttons">
+        <button id="btn-spawn-sphere" class="hud-btn hud-btn-spawn">Lançar Esfera</button>
+        <button id="btn-spawn-cube" class="hud-btn hud-btn-spawn">Lançar Cubo</button>
+      </div>
+      <div class="control-row" style="margin-top: 10px;">
+        <button id="btn-clear-physics" class="hud-btn hud-btn-danger">Limpar Objetos</button>
+      </div>
+    </div>
+
+    <!-- Footer Controls Help -->
+    <div class="hud-footer">
+      <p>🖱️ Botão Esquerdo: Rotacionar</p>
+      <p>🖱️ Botão Direito: Mover Câmera</p>
+      <p>📜 Scroll: Zoom</p>
+    </div>
+  </div>
+
+  <!-- Main script entrypoint -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
